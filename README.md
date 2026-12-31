@@ -75,3 +75,18 @@ BTA_PRICING=bpsp ./binaries/linux-x86_64/BTA_nonsmooth "${common[@]}" \
 The network inputs are derived from
 [Transportation Networks for Research](https://github.com/bstabler/TransportationNetworks#license)
 and are for academic research only. Decompress the `.xz` demand files before use.
+
+## References
+
+### Comparison methods
+
+- **Dafermos.** Dafermos SC (1972). [The Traffic Assignment Problem for Multiclass-User Transportation Networks](https://doi.org/10.1287/trsc.6.1.73). *Transportation Science*, 6(1), 73–87.
+- **Daganzo.** Daganzo CF (1983). [Stochastic Network Equilibrium with Multiple Vehicle Types and Asymmetric, Indefinite Link Cost Jacobians](https://doi.org/10.1287/trsc.17.3.282). *Transportation Science*, 17(3), 282–300.
+- **Dial.** Dial RB (1996). [Bicriterion Traffic Assignment: Basic Theory and Elementary Algorithms](https://doi.org/10.1287/trsc.30.2.93). *Transportation Science*, 30(2), 93–111.
+- **Marcotte–Zhu.** Marcotte P, Zhu DL (1997). Equilibria with Infinitely Many Differentiated Classes of Customers. *Complementarity and Variational Problems: State of the Art*, SIAM, 234–258.
+- **SBA.** Xie J, Wang Q, Li J, Nie Y (2026). [An Efficient Algorithm for Continuous Bi-Criteria Traffic Assignment](https://doi.org/10.1287/opre.2024.0761). *Operations Research*, 74(5), 2415–2437.
+
+### Subproblem solvers
+
+- **FISTA.** Sujanani A, Monteiro RDC (2024). [Efficient Parameter-Free Restarted Accelerated Gradient Methods for Convex and Strongly Convex Optimization](https://arxiv.org/abs/2410.04248).
+- **Ad-GPB.** Monteiro RDC, Zhang H (2024). [Parameter-Free Proximal Bundle Methods with Adaptive Stepsizes for Hybrid Convex Composite Optimization Problems](https://arxiv.org/abs/2410.20751).
