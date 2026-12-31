@@ -1,0 +1,92 @@
+{
+  "method": "BTA",
+  "common": {
+    "network_file": "net.csv",
+    "trips_file": "trips.csv",
+    "tolls_file": "tolls.csv",
+    "demand_scale": 1,
+    "rho": 0,
+    "threads": 24,
+    "master_threads": 1,
+    "pruning": false,
+    "max_outer": 0,
+    "max_inner": 2147483647
+  },
+  "smooth": {
+    "master_solver": "FISTA",
+    "distribution": {
+      "type": "uniform",
+      "minimum": 6,
+      "maximum": 30
+    },
+    "target_relative_gap": 1e-05,
+    "initial_lipschitz": 50,
+    "backtrack_factor": 1.25,
+    "q_space_master": true,
+    "scaled_backtrack": true,
+    "relaxing_lipschitz": true,
+    "gap_check_every": 5,
+    "relax_after": 5,
+    "networks": {
+      "Braess": {"time_limit_seconds": 3600, "rpf_tol": 1e-05},
+      "SiouxFalls": {"time_limit_seconds": 3600, "rpf_tol": 1e-07, "initialization": "mz-free-flow", "relative_subproblem_tol": 0.1, "candidate_policy": "all"},
+      "berlin-tiergarten": {"time_limit_seconds": 3600, "rpf_tol": 1e-07, "initialization": "mz-free-flow", "relative_subproblem_tol": 0.1, "candidate_policy": "all"},
+      "friedrichshain-center": {"time_limit_seconds": 3600, "rpf_tol": 1e-07, "initialization": "mz-free-flow", "relative_subproblem_tol": 0.1, "candidate_policy": "all"},
+      "Anaheim": {"time_limit_seconds": 3600, "rpf_tol": 1e-07, "initialization": "mz-free-flow", "relative_subproblem_tol": 0.1, "candidate_policy": "all"},
+      "berlin-prenzlauerberg-center": {"time_limit_seconds": 3600, "rpf_tol": 1e-07, "initialization": "mz-free-flow", "relative_subproblem_tol": 0.1, "candidate_policy": "all"},
+      "berlin-mitte-center": {"time_limit_seconds": 3600, "rpf_tol": 1e-07, "initialization": "mz-free-flow", "relative_subproblem_tol": 0.1, "candidate_policy": "all"},
+      "Winnipeg-Asym": {"time_limit_seconds": 3600, "rpf_tol": 1e-07, "initialization": "mz-free-flow", "relative_subproblem_tol": 0.1, "candidate_policy": "all"},
+      "berlin-mitte-prenzlauerberg-friedrichshain-center": {"time_limit_seconds": 3600, "rpf_tol": 1e-07, "initialization": "mz-free-flow", "relative_subproblem_tol": 0.1, "candidate_policy": "all"},
+      "Terrassa-Asym": {"time_limit_seconds": 3600, "rpf_tol": 1e-07, "initialization": "mz-free-flow", "relative_subproblem_tol": 0.1, "candidate_policy": "all"},
+      "Hessen-Asym": {"time_limit_seconds": 3600, "rpf_tol": 1e-07, "initialization": "mz-free-flow", "relative_subproblem_tol": 0.1, "candidate_policy": "all"},
+      "Winnipeg": {"time_limit_seconds": 3600, "rpf_tol": 1e-07, "initialization": "mz-free-flow", "relative_subproblem_tol": 0.1, "candidate_policy": "all"},
+      "Barcelona": {"time_limit_seconds": 3600, "rpf_tol": 1e-07, "initialization": "mz-free-flow", "relative_subproblem_tol": 0.1, "candidate_policy": "all"},
+      "berlin-center": {"time_limit_seconds": 3600, "rpf_tol": 1e-07, "initialization": "mz-free-flow", "relative_subproblem_tol": 0.1, "candidate_policy": "all"},
+      "Goldcoast": {"time_limit_seconds": 21600, "rpf_tol": 5e-06, "initialization": "mz-free-flow", "relative_subproblem_tol": 0.1, "candidate_policy": "all"},
+      "Philadelphia": {"time_limit_seconds": 21600, "rpf_tol": 5e-06, "initialization": "mz-free-flow", "relative_subproblem_tol": 0.1, "candidate_policy": "all"},
+      "ChicagoRegional": {"time_limit_seconds": 21600, "rpf_tol": 5e-06, "initialization": "mz-free-flow", "relative_subproblem_tol": 0.1, "candidate_policy": "all"}
+    }
+  },
+  "nonsmooth": {
+    "master_solver": "Ad-GPB",
+    "distribution": {
+      "type": "staircase",
+      "weights": [
+        0,
+        2.5,
+        5,
+        7.5,
+        10
+      ],
+      "probabilities": [
+        0.2,
+        0.2,
+        0.2,
+        0.2,
+        0.2
+      ]
+    },
+    "target_relative_gap": 0.001,
+    "initial_beta": 0.25,
+    "max_affine_cuts": 2,
+    "networks": {
+      "Braess": {"time_limit_seconds": 3600, "rpf_tol": 0.001, "adgpb_tau": 0.5, "bundle_prox_step": 0.001},
+      "SiouxFalls": {"time_limit_seconds": 3600, "rpf_tol": 3.5e-05, "adgpb_tau": 0.5, "bundle_prox_step": 0.001, "candidate_policy": "all"},
+      "berlin-tiergarten": {"time_limit_seconds": 3600, "rpf_tol": 5.9e-05, "adgpb_tau": 0.95, "bundle_prox_step": 0.01, "candidate_policy": "all"},
+      "friedrichshain-center": {"time_limit_seconds": 3600, "rpf_tol": 0.00014, "adgpb_tau": 0.5, "bundle_prox_step": 0.001, "candidate_policy": "all"},
+      "Anaheim": {"time_limit_seconds": 3600, "rpf_tol": 1.2e-05, "adgpb_tau": 0.5, "bundle_prox_step": 0.001, "candidate_policy": "all"},
+      "berlin-prenzlauerberg-center": {"time_limit_seconds": 3600, "rpf_tol": 6.7e-05, "adgpb_tau": 0.5, "bundle_prox_step": 0.001, "candidate_policy": "all"},
+      "berlin-mitte-center": {"time_limit_seconds": 3600, "rpf_tol": 7.4e-05, "adgpb_tau": 0.5, "bundle_prox_step": 0.001, "candidate_policy": "all"},
+      "Winnipeg-Asym": {"time_limit_seconds": 3600, "rpf_tol": 9e-06, "adgpb_tau": 0.5, "bundle_prox_step": 0.001, "candidate_policy": "all"},
+      "berlin-mitte-prenzlauerberg-friedrichshain-center": {"time_limit_seconds": 3600, "rpf_tol": 5.8e-05, "adgpb_tau": 0.5, "bundle_prox_step": 0.001, "candidate_policy": "all"},
+      "Terrassa-Asym": {"time_limit_seconds": 3600, "rpf_tol": 3.5e-05, "adgpb_tau": 0.5, "bundle_prox_step": 0.001, "candidate_policy": "all"},
+      "Hessen-Asym": {"time_limit_seconds": 3600, "rpf_tol": 2e-05, "adgpb_tau": 0.5, "bundle_prox_step": 0.001, "candidate_policy": "all"},
+      "Winnipeg": {"time_limit_seconds": 3600, "rpf_tol": 0.00032, "adgpb_tau": 0.5, "bundle_prox_step": 0.0001, "candidate_policy": "all"},
+      "Barcelona": {"time_limit_seconds": 3600, "rpf_tol": 4.5e-05, "adgpb_tau": 0.5, "bundle_prox_step": 0.001, "candidate_policy": "all"},
+      "berlin-center": {"time_limit_seconds": 3600, "rpf_tol": 7.5e-05, "adgpb_tau": 0.5, "bundle_prox_step": 0.001, "candidate_policy": "all"},
+      "Goldcoast": {"time_limit_seconds": 86400, "rpf_tol": 0.001, "adgpb_tau": 0.5, "bundle_prox_step": 0.001, "candidate_policy": "all"},
+      "Philadelphia": {"time_limit_seconds": 86400, "rpf_tol": 0.001, "adgpb_tau": 0.5, "bundle_prox_step": 0.001, "candidate_policy": "all"},
+      "ChicagoRegional": {"time_limit_seconds": 86400, "rpf_tol": 0.001, "adgpb_tau": 0.5, "bundle_prox_step": 0.001, "candidate_policy": "all"}
+    }
+  }
+}

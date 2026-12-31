@@ -1,0 +1,5 @@
+{
+  "min_free_time": 1e-06,
+  "min_b": 1e-06,
+  "exact_original_supply": false
+}
